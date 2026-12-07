@@ -1,0 +1,11 @@
+{
+  "title": "The Service That Makes Its Parts",
+  "runtime": "csharp-and-python",
+  "languages": [
+    "csharp",
+    "python"
+  ],
+  "minutes": 15,
+  "objective": "Read a service that creates its own dependencies, run it, and identify each line where a decision is made.",
+  "prerequisites": []
+}

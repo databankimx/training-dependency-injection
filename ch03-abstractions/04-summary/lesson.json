@@ -1,0 +1,7 @@
+{
+  "title": "Summary: Abstractions",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall what a contract is, what makes a class fit one, and why the service stays the same when the parts change.",
+  "prerequisites": ["A Gateway That Records"]
+}

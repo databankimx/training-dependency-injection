@@ -11,8 +11,8 @@
   const params = new URLSearchParams(window.location.search);
   const isPopout = params.get('mode') === 'lesson';
   const startLesson = params.get('lesson');
-  const LANGUAGES = ['csharp', 'python', 'javascript'];
-  const LABELS = { csharp: 'C#', python: 'Python', javascript: 'JavaScript' };
+  const LANGUAGES = ['csharp', 'python'];
+  const LABELS = { csharp: 'C#', python: 'Python' };
   // The file extension for each language's main file: main.cs, main.py, and main.js.
   const EXTENSIONS = { csharp: 'cs', python: 'py', javascript: 'js' };
 
@@ -675,6 +675,27 @@
     ui.output.scrollTop = ui.output.scrollHeight;
   }
 
+  // Offers each file a run created or changed, at the bottom of the output pane. Each button opens its file in the text editor.
+  function addOutputButtons(files) {
+    const bar = document.createElement('div');
+    bar.className = 'report-bar';
+    for (const name of files) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = `Open ${name} in your text editor`;
+      button.addEventListener('click', async () => {
+        try {
+          await window.runner.openOutputFile(name);
+        } catch (error) {
+          appendOutput(`${error.message}\n`, 'error');
+        }
+      });
+      bar.append(button);
+    }
+    ui.output.append(bar);
+    ui.output.scrollTop = ui.output.scrollHeight;
+  }
+
   // Lists each test in a test step, with its message and the expected and actual values where the framework gives them.
   function reportTests(result) {
     for (const test of result.tests) {
@@ -725,6 +746,7 @@
         appendOutput(`\nThe program finished with exit code ${event.code ?? 'unknown'}.\n`, 'status');
         if (event.reportFile) addReportButton();
       }
+      if (event.outputFiles && event.outputFiles.length > 0) addOutputButtons(event.outputFiles);
       setRunning(false);
     }
   }

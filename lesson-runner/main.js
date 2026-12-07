@@ -54,7 +54,7 @@ function lessonRenderEnv(item) {
 // The file extension for each language's starter and solution files: main.cs and solution.cs, and so on.
 const EXTENSIONS = { csharp: 'cs', python: 'py', javascript: 'js' };
 // The languages a lesson's examples are written in. A sample can run in any of them.
-const SAMPLE_LANGUAGES = ['csharp', 'python', 'javascript'];
+const SAMPLE_LANGUAGES = ['csharp', 'python'];
 // Time allowed for one run. C# is slower to start, because the first run compiles the file.
 // C# restores its packages the first time a project is built, so its limit is longer.
 const TIME_LIMIT_MS = { csharp: 180000, python: 10000, javascript: 10000 };
@@ -65,6 +65,11 @@ let toolchainCache = null;
 let activeRun = null;
 // The report the last test run wrote, which the page can open in the text editor.
 let lastReportPath = null;
+// The files the last run created or changed, and the folder they are in. The page can open only these names.
+let lastOutputFolder = null;
+let lastOutputFiles = [];
+const OUTPUT_SKIP_FOLDERS = new Set(['bin', 'obj', '__pycache__', '.venv', 'node_modules', 'orderapp']);
+const OUTPUT_LIMIT = 20;
 
 function stateFile() {
   return path.join(app.getPath('userData'), 'progress.json');
@@ -328,6 +333,9 @@ async function startRun(sender, lessonId, language, code, sample = false) {
     if (testRun.reportFile) fs.rmSync(path.join(dir, testRun.reportFile), { force: true });
   }
 
+  // A run that is not a test shows the files it created or changed, so the learner can open them.
+  const outputBefore = isTest ? null : snapshotFiles(dir);
+
   const { command, args } = testRun ?? commandFor(language, file, environmentFor(courseRoot));
   const send = (payload) => {
     if (!sender.isDestroyed()) sender.send('run:event', payload);
@@ -352,8 +360,37 @@ async function startRun(sender, lessonId, language, code, sample = false) {
     const reportPath = testRun && testRun.reportFile ? path.join(dir, testRun.reportFile) : null;
     const hasReport = Boolean(reportPath && fs.existsSync(reportPath));
     if (hasReport) lastReportPath = reportPath;
-    send({ kind: 'done', code: exitCode, timedOut, reportFile: hasReport });
+    let outputFiles = [];
+    if (outputBefore) {
+      outputFiles = changedFiles(outputBefore, snapshotFiles(dir), new Set([file, 'run.csproj']));
+    }
+    lastOutputFolder = outputFiles.length > 0 ? dir : null;
+    lastOutputFiles = outputFiles;
+    send({ kind: 'done', code: exitCode, timedOut, reportFile: hasReport, outputFiles });
   });
+}
+
+// The files in a run folder with their sizes and times, so a run can show which ones it created or changed.
+function snapshotFiles(root, folder = root, found = new Map()) {
+  for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+    const full = path.join(folder, entry.name);
+    if (entry.isDirectory()) {
+      if (!OUTPUT_SKIP_FOLDERS.has(entry.name)) snapshotFiles(root, full, found);
+    } else if (entry.isFile()) {
+      const stat = fs.statSync(full);
+      found.set(path.relative(root, full), `${stat.size}:${stat.mtimeMs}`);
+    }
+  }
+  return found;
+}
+
+// The files a run created or changed, leaving out the names in the excluded set.
+function changedFiles(before, after, excluded) {
+  const changed = [];
+  for (const [name, stamp] of after) {
+    if (!excluded.has(name) && before.get(name) !== stamp) changed.push(name);
+  }
+  return changed.sort().slice(0, OUTPUT_LIMIT);
 }
 
 // Writes the learner's code into the run folder, for one step and language.
@@ -625,6 +662,14 @@ function registerHandlers() {
   ipcMain.handle('report:open', async () => {
     if (!lastReportPath || !fs.existsSync(lastReportPath)) throw new Error('There is no test report to open yet. Run the tests first.');
     const problem = await openInTextEditor(lastReportPath);
+    if (problem) throw new Error(problem);
+  });
+  ipcMain.handle('output:open', async (_event, name) => {
+    const fileName = String(name);
+    if (!lastOutputFolder || !lastOutputFiles.includes(fileName)) throw new Error('That file is not from the last run.');
+    const target = path.join(lastOutputFolder, fileName);
+    if (!fs.existsSync(target)) throw new Error('The file is no longer there.');
+    const problem = await openInTextEditor(target);
     if (problem) throw new Error(problem);
   });
   ipcMain.handle('run:stop', () => {

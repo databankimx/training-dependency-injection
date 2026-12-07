@@ -29,6 +29,7 @@ contextBridge.exposeInMainWorld('runner', {
     ipcRenderer.on('run:event', (_event, payload) => callback(payload));
   },
   openReport: () => ipcRenderer.invoke('report:open'),
+  openOutputFile: (name) => ipcRenderer.invoke('output:open', name),
   openExternal: (url) => ipcRenderer.invoke('link:open', url),
   openDataFile: (name) => ipcRenderer.invoke('data:open', name),
   openDataFileInEditor: (name) => ipcRenderer.invoke('data:edit', name),

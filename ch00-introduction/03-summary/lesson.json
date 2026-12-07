@@ -1,0 +1,7 @@
+{
+  "title": "Summary: Introduction",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall the idea the tutorial is built on, the order application and its dependencies, and what an interface or protocol is for.",
+  "prerequisites": ["The Order Application"]
+}

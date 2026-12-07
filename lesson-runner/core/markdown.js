@@ -7,7 +7,7 @@
 //   ```mermaid         a diagram. Mermaid draws it when the lesson is shown; its source is escaped, never run as HTML.
 //   ~~~spoiler         a hidden example that the learner can show. A tilde fence lets it hold a code block.
 //   ~~~examples        the same example in each course language, shown as tabs. It holds three fenced blocks,
-//                      labelled csharp, python, and javascript. Each one is editable and runs in place. Write
+//                      labelled csharp and python (this course's languages). Each one is editable and runs in place. Write
 //                      ~~~examples source for the block the step's Source pane should show. Without that mark, the
 //                      first examples block is used.
 //
@@ -31,8 +31,9 @@ const RIGHT = '◉';
 const FEEDBACK = '→';
 
 // The languages a lesson's examples must cover, in tab order. The first one is the default.
-const LANGUAGES = ['csharp', 'python', 'javascript'];
-const LABELS = { csharp: 'C#', python: 'Python', javascript: 'JavaScript' };
+// This course teaches C# and Python. A JavaScript tab is an error, because the course doesn't use it.
+const LANGUAGES = ['csharp', 'python'];
+const LABELS = { csharp: 'C#', python: 'Python' };
 
 // Splits a quiz block into its question and choices. A choice line starts with ○ or ◉. The line
 // after it, if it starts with →, is the feedback for that choice.

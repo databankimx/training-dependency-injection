@@ -5,9 +5,9 @@
 //
 // The tutorial's library lives in samples/. Each language reaches it in its own way, so a sample runs against the same
 // code the learner reads:
-//   C#:          a project file in the run folder references samples/csharp/Invoicing/Invoicing.csproj by its full
+//   C#:          a project file in the run folder references samples/csharp/OrderApp/OrderApp.csproj by its full
 //                path. The path is worked out when the runner starts, from the course folder.
-//   Python:      PYTHONPATH includes samples/python, so `import invoicing` finds the package.
+//   Python:      PYTHONPATH includes samples/python, so `import orderapp` finds the package.
 //   JavaScript:  the invoicing folder is copied into the run folder, beside the learner's main.js. An ES module cannot
 //                take its import path from an environment variable, so the copy keeps the import a plain relative one.
 //
@@ -39,10 +39,10 @@ const CSHARP_RUN_ARGS = ['run', '--project', CSHARP_PROJECT_FILE, '--verbosity',
 
 // The library's parts, as they are laid out in the course folder.
 function libraryProjectFor(courseRoot) {
-  return path.join(courseRoot, 'samples', 'csharp', 'Invoicing', 'Invoicing.csproj');
+  return path.join(courseRoot, 'samples', 'csharp', 'OrderApp', 'OrderApp.csproj');
 }
 function libraryPythonFolderFor(courseRoot) {
-  return path.join(courseRoot, 'samples', 'python', 'invoicing');
+  return path.join(courseRoot, 'samples', 'python', 'orderapp');
 }
 function libraryPythonPathFor(courseRoot) {
   return path.join(courseRoot, 'samples', 'python');
@@ -53,7 +53,7 @@ function libraryJavaScriptFolderFor(courseRoot) {
 
 // The C# library's folder, as the course lays it out.
 function libraryCSharpFolderFor(courseRoot) {
-  return path.join(courseRoot, 'samples', 'csharp', 'Invoicing');
+  return path.join(courseRoot, 'samples', 'csharp', 'OrderApp');
 }
 
 // The Python interpreter inside the tutorial's environment, as setup.ps1 creates it.
@@ -85,7 +85,7 @@ function editedFileName(language, edit) {
 // Where the learner's code goes inside the run folder. A library step replaces the library file in the run's copy.
 function codeTargetPath(dir, language, edit, libraryName) {
   const fileName = edit === 'library' && libraryName ? libraryFileName(language, libraryName) : null;
-  if (fileName) return path.join(dir, 'invoicing', fileName);
+  if (fileName) return path.join(dir, 'orderapp', fileName);
   return path.join(dir, editedFileName(language, edit));
 }
 
@@ -125,7 +125,7 @@ function csharpProjectText(libraryProject, options = {}) {
     lines.push('  </ItemGroup>', '');
   }
   lines.push('  <ItemGroup>', `    <ProjectReference Include="${reference}" />`, '  </ItemGroup>', '');
-  if (options.copied) lines.push('  <ItemGroup>', '    <Compile Remove="invoicing/**" />', '  </ItemGroup>', '');
+  if (options.copied) lines.push('  <ItemGroup>', '    <Compile Remove="orderapp/**" />', '  </ItemGroup>', '');
   lines.push('</Project>', '');
   return lines.join('\n');
 }
@@ -141,12 +141,12 @@ function prepareRunFolder(language, dir, courseRoot, edit, isTest = false) {
     const copied = edit === 'library';
     let libraryProject = libraryProjectFor(courseRoot);
     if (copied) {
-      fs.cpSync(libraryCSharpFolderFor(courseRoot), path.join(dir, 'invoicing'), {
+      fs.cpSync(libraryCSharpFolderFor(courseRoot), path.join(dir, 'orderapp'), {
         recursive: true,
         force: true,
         filter: (source) => !BUILD_FOLDER.test(source),
       });
-      libraryProject = path.join(dir, 'invoicing', 'Invoicing.csproj');
+      libraryProject = path.join(dir, 'orderapp', 'OrderApp.csproj');
     }
     fs.writeFileSync(path.join(dir, CSHARP_PROJECT_FILE), csharpProjectText(libraryProject, { test: isTest, copied }), 'utf8');
   }
@@ -155,7 +155,7 @@ function prepareRunFolder(language, dir, courseRoot, edit, isTest = false) {
   }
   if (language === 'python' && edit === 'library') {
     // The run's own copy comes first on the import path, because `python -m` puts the current folder first.
-    fs.cpSync(libraryPythonFolderFor(courseRoot), path.join(dir, 'invoicing'), { recursive: true, force: true });
+    fs.cpSync(libraryPythonFolderFor(courseRoot), path.join(dir, 'orderapp'), { recursive: true, force: true });
   }
 }
 
@@ -173,18 +173,18 @@ function isInstalled(name, folder) {
 // What must be in place before a language can run, or null when it is ready. The message says what to do.
 function prerequisiteProblem(language, courseRoot) {
   if (language === 'python' && !fs.existsSync(environmentFor(courseRoot).python)) {
-    return 'The tutorial Python environment is missing. Run setup.ps1 in the training-unit-testing folder.';
+    return 'The tutorial Python environment is missing. Run setup.ps1 in the tutorial folder.';
   }
   if (language === 'javascript') {
     const manifest = path.join(courseRoot, 'samples', 'javascript', 'package.json');
     if (!fs.existsSync(manifest)) {
-      return 'The JavaScript sample setup is missing. Run setup.ps1 in the training-unit-testing folder.';
+      return 'The JavaScript sample setup is missing. Run setup.ps1 in the tutorial folder.';
     }
     // Packages are needed only when the manifest declares some. Each declared package must be installed, not just the folder.
     const declared = Object.keys(JSON.parse(fs.readFileSync(manifest, 'utf8')).dependencies || {});
     const missing = declared.filter((name) => !isInstalled(name, path.join(courseRoot, 'samples', 'javascript')));
     if (missing.length > 0) {
-      return 'The JavaScript sample packages are missing (' + missing.join(', ') + '). Run npm install in the training-unit-testing folder, or setup.ps1.';
+      return 'The JavaScript sample packages are missing (' + missing.join(', ') + '). Run npm install in the tutorial folder, or setup.ps1.';
     }
   }
   return null;

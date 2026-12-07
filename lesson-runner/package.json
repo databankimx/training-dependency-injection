@@ -1,8 +1,8 @@
 {
-  "name": "training-unit-testing-runner",
+  "name": "training-dependency-injection-runner",
   "version": "0.1.0",
   "private": true,
-  "description": "Lesson runner for the Unit Testing With Fixtures and Mocks tutorial: rendered lessons, language tabs, homework, and Run and Check in C#, Python, and JavaScript",
+  "description": "Lesson runner for the Dependency Injection in C# and Python tutorial: rendered lessons, language tabs, homework, and Run and Check in C# and Python",
   "main": "main.js",
   "license": "MIT",
   "engines": {

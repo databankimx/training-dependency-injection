@@ -1,0 +1,8 @@
+{
+  "title": "A Gateway That Records",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 12,
+  "objective": "Write a second payment gateway that fits the same contract, keeps a record of its charges, and see the service use it without change.",
+  "prerequisites": ["A Clock You Choose"]
+}

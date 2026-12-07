@@ -1,0 +1,8 @@
+{
+  "title": "A Clock You Choose",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 12,
+  "objective": "Pass a fixed clock into the order service, and see that the order takes its time from the clock it was given.",
+  "prerequisites": ["The Contract"]
+}

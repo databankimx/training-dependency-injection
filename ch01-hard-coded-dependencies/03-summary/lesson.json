@@ -1,0 +1,7 @@
+{
+  "title": "Summary: Hard-Coded Dependencies",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall why a class that creates its own dependencies is hard to change and test, and why a passing test of it can prove less than it seems.",
+  "prerequisites": ["Why a Test Cannot Avoid the Card"]
+}

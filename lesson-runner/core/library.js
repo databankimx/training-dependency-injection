@@ -2,7 +2,7 @@
 //
 // Where the library's source files are, for the read-only library view and the library edit. A step's lesson.json lists the
 // names it uses, such as "library": ["invoice"]. Each language has its own folder and extension. C# names its files after
-// what they hold, so a lesson name can map to another file: "invoice" is Invoices.cs in C#.
+// what they hold, so a lesson name can map to another file when a folder holds several.
 // Pure functions only. main.js reads the files.
 
 'use strict';
@@ -10,9 +10,8 @@
 const path = require('node:path');
 
 const LIBRARY_FOLDERS = {
-  csharp: { folder: ['samples', 'csharp', 'Invoicing'], extension: 'cs', fileNames: { invoice: 'Invoices' } },
-  python: { folder: ['samples', 'python', 'invoicing'], extension: 'py' },
-  javascript: { folder: ['samples', 'javascript', 'invoicing'], extension: 'js' },
+  csharp: { folder: ['samples', 'csharp', 'OrderApp'], extension: 'cs' },
+  python: { folder: ['samples', 'python', 'orderapp'], extension: 'py' },
 };
 
 // A file name in the lesson must be a plain word, so a lesson can't point outside the library folder.
@@ -23,7 +22,7 @@ const SAFE_NAME = /^[a-z][a-z0-9_]*$/;
 function libraryFileName(language, name) {
   const location = LIBRARY_FOLDERS[language];
   if (!location || typeof name !== 'string' || !SAFE_NAME.test(name)) return null;
-  const base = (location.fileNames && location.fileNames[name]) || name;
+  const base = name;
   return `${base}.${location.extension}`;
 }
 
@@ -40,7 +39,7 @@ function libraryExtension(language) {
 }
 
 // The comment marker for each language.
-const COMMENT_START = { csharp: '//', python: '#', javascript: '//' };
+const COMMENT_START = { csharp: '//', python: '#' };
 
 // Adds a comment to the first line that contains the text, for the learner's copy of a library file. The text is returned
 // unchanged when no line has it, or when the language has no comment marker.

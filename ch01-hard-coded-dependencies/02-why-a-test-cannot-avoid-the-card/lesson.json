@@ -1,0 +1,13 @@
+{
+  "title": "Why a Test Cannot Avoid the Card",
+  "runtime": "csharp-and-python",
+  "languages": [
+    "csharp",
+    "python"
+  ],
+  "minutes": 12,
+  "objective": "Explain why a test of a hard-coded service cannot replace its dependencies, and recognize the test as passing for the wrong reason.",
+  "prerequisites": [
+    "The Service That Makes Its Parts"
+  ]
+}
