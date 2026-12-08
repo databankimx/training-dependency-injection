@@ -1,0 +1,12 @@
+{
+  "title": "A Logger You Pass In",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "packages": [
+    { "name": "Serilog", "version": "4.4.0" },
+    { "name": "Serilog.Sinks.Console", "version": "6.1.1" }
+  ],
+  "minutes": 12,
+  "objective": "Configure Serilog once in the composition root, pass the logger to a decorator, and see the messages it writes.",
+  "prerequisites": ["Checking Settings Early"]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Summary: A Checklist for Good Injection",
+  "runtime": "none",
+  "minutes": 8,
+  "objective": "Apply the checklist of injection questions to a class and its constructor, and say which chapter explains each fix.",
+  "prerequisites": ["Applying the Checklist"]
+}

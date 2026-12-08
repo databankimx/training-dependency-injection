@@ -1,0 +1,11 @@
+{
+  "title": "Passing the Parts In",
+  "runtime": "csharp-and-python",
+  "languages": [
+    "csharp",
+    "python"
+  ],
+  "minutes": 12,
+  "objective": "Create the order service by passing its five parts through the constructor, run it, and identify the one place where the parts are chosen.",
+  "prerequisites": []
+}

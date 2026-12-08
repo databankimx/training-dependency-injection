@@ -1,0 +1,7 @@
+{
+  "title": "The Contract",
+  "runtime": "none",
+  "minutes": 10,
+  "objective": "Read the payment gateway and clock contracts, and recognize what a class must have to fit one.",
+  "prerequisites": ["Swapping a Part"]
+}

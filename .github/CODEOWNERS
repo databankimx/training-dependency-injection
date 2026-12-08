@@ -1,0 +1,13 @@
+# Default owners for the entire repository.
+* @bbutler-databank @smclean-databank
+# CI/CD and repository automation.
+.github/ @bbutler-databank
+.github/workflows/ @bbutler-databank
+setup.ps1 @bbutler-databank
+setup.json @bbutler-databank
+training-dependency-injection.sln @bbutler-databank
+requirements.txt @bbutler-databank
+# Lesson runner app and its tests.
+lesson-runner/ @bbutler-databank @smclean-databank
+# Sample order application used by the lessons.
+samples/ @bbutler-databank @smclean-databank

@@ -1,0 +1,8 @@
+{
+  "title": "Reviewing a Class Against the Checklist",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 12,
+  "objective": "Read a class that hides its dependencies, name each rule it breaks, and run it to see what it does.",
+  "prerequisites": ["Logging With Serilog and DataBank Logging"]
+}

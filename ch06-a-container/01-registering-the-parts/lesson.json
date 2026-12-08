@@ -1,0 +1,11 @@
+{
+  "title": "Registering the Parts",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "packages": [
+    { "name": "Microsoft.Extensions.DependencyInjection", "version": "10.0.0" }
+  ],
+  "minutes": 14,
+  "objective": "Register each contract with its class and lifetime in a container, in both languages, and read the registrations as the wiring of the application.",
+  "prerequisites": ["Summary: Lifetimes"]
+}

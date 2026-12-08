@@ -1,0 +1,7 @@
+{
+  "title": "Summary: Constructor Injection",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall how a service receives its parts through its constructor, and why a swapped part needs no change to the service.",
+  "prerequisites": ["Swapping a Part"]
+}

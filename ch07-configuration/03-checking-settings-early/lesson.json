@@ -1,0 +1,11 @@
+{
+  "title": "Checking Settings Early",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "packages": [
+    { "name": "Microsoft.Extensions.Options", "version": "10.0.0" }
+  ],
+  "minutes": 8,
+  "objective": "Check settings in the constructor of the part that uses them, so a wrong value is refused when the part is built.",
+  "prerequisites": ["Settings Through the Container"]
+}

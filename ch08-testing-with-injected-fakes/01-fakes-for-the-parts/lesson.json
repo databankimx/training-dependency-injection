@@ -1,0 +1,8 @@
+{
+  "title": "Fakes for the Parts",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 12,
+  "objective": "Write hand-made fakes for the parts of the order service, and read what each fake recorded from one order.",
+  "prerequisites": ["Settings Through the Container"]
+}

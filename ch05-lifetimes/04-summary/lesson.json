@@ -1,0 +1,7 @@
+{
+  "title": "Summary: Lifetimes",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall the three lifetimes, the captive dependency and how to fix it, and the rule for choosing a lifetime.",
+  "prerequisites": ["Choosing a Lifetime"]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Wiring Spread Out",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 12,
+  "objective": "Find each place where a program builds its order service, and explain what happens when the wiring is repeated in more than one class.",
+  "prerequisites": ["Summary: Abstractions"]
+}

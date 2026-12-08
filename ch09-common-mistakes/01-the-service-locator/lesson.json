@@ -1,0 +1,8 @@
+{
+  "title": "The Service Locator",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 12,
+  "objective": "Recognise a service locator, and see that a class which asks a locator for its needs runs, while hiding what it depends on.",
+  "prerequisites": ["Fakes for the Parts"]
+}

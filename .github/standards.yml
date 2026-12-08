@@ -1,0 +1,7 @@
+# DataBank Standards Policy Configuration
+# See Custom-Dev-Developer-Guide.md for full rule documentation.
+#
+# This repository contains dependency injection training lessons (C# and
+# Python), an order application sample, and a JavaScript (Electron) lesson
+# runner. No paths are currently excluded from standards enforcement. Add
+# language-specific excluded_globs here if that changes.

@@ -1,0 +1,8 @@
+{
+  "title": "Applying the Checklist",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 15,
+  "objective": "Change the invoice mailer so every part arrives through the constructor, run it to see the same output, and test it with a fake.",
+  "prerequisites": ["Reviewing a Class Against the Checklist"]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "A Failure That Is Logged",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "packages": [
+    { "name": "Serilog", "version": "4.4.0" },
+    { "name": "Serilog.Sinks.Console", "version": "6.1.1" }
+  ],
+  "minutes": 12,
+  "objective": "Log a failed notification at Error, from a decorator that keeps the order, and see the order still placed.",
+  "prerequisites": ["Levels and Messages"]
+}

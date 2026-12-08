@@ -1,0 +1,7 @@
+{
+  "title": "Summary: A Container",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall what a container does with its registrations, how it builds a service from its constructor, and how the built-in and small containers compare.",
+  "prerequisites": ["Inside Two Containers"]
+}

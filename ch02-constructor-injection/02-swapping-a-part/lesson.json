@@ -1,0 +1,13 @@
+{
+  "title": "Swapping a Part",
+  "runtime": "csharp-and-python",
+  "languages": [
+    "csharp",
+    "python"
+  ],
+  "minutes": 12,
+  "objective": "Replace one part with another that has the same abilities, run the service, and explain why the service itself did not change.",
+  "prerequisites": [
+    "Passing the Parts In"
+  ]
+}

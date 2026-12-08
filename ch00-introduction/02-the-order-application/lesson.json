@@ -1,0 +1,7 @@
+{
+  "title": "The Order Application",
+  "runtime": "none",
+  "minutes": 12,
+  "objective": "Describe the five steps of placing an order, the five dependencies the order service needs, and what an interface or protocol describes.",
+  "prerequisites": ["What This Tutorial Covers"]
+}
