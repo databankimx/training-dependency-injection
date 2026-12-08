@@ -41,13 +41,18 @@ Key obligations that apply to everyone on every custom code engagement:
 * Python 3.12 or later, for the Python samples
 * VS Code, or another editor you are comfortable with
 
-The setup instructions and the lesson runner will be added once the lessons are ready. Until then, install the tools above and clone the repository:
+## Quick Start
+
+Clone the repository, then run its setup script from PowerShell. The script installs anything missing, creates the Python environment, installs the lesson runner's packages, runs the runner's tests, and opens the runner. If the script says it needs administrator rights, it stops before installing anything. Open PowerShell as Administrator, then run it again.
 
 ```pwsh
 cd C:\Development\training
 git clone https://github.com/databankimx/training-dependency-injection.git
 cd training-dependency-injection
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```
+
+QUICKSTART.md covers the setup options, the manual steps for installing the tools yourself, running the C# steps in Visual Studio and VS Code, and troubleshooting.
 
 ## What the Tutorial Covers
 

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "name": "Dependency Injection in C# and Python",
+  "folder": "training-dependency-injection",
+  "repoUrl": "https://github.com/databankimx/training-dependency-injection.git",
+  "branch": "dev",
+  "baseDirectory": "C:\\Development\\training",
+  "runTests": true,
+  "installs": {
+    "git": {
+      "install": true,
+      "winget": "Git.Git"
+    },
+    "powershell7": {
+      "install": true,
+      "pinned": "7",
+      "winget": "Microsoft.PowerShell"
+    },
+    "node": {
+      "install": true,
+      "pinned": "24",
+      "orNewer": true,
+      "winget": "OpenJS.NodeJS.LTS"
+    },
+    "python": {
+      "install": true,
+      "pinned": "3.12",
+      "sideBySide": true,
+      "winget": "Python.Python.3.12"
+    },
+    "dotnet": {
+      "install": true,
+      "pinned": "10",
+      "winget": "Microsoft.DotNet.SDK.10"
+    },
+    "vcRuntime": {
+      "install": true
+    },
+    "vscode": {
+      "install": true,
+      "winget": "Microsoft.VisualStudioCode",
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "ms-python.python"
+      ]
+    },
+    "notepadPlusPlus": {
+      "install": true,
+      "winget": "Notepad++.Notepad++"
+    },
+    "visualStudio": {
+      "install": false,
+      "pinned": "17",
+      "workloads": [
+        "Microsoft.VisualStudio.Workload.ManagedDesktop"
+      ]
+    },
+    "buildTools": {
+      "install": false
+    }
+  },
+  "steps": [
+    {
+      "name": "Repository environment (.venv)",
+      "type": "python-venv",
+      "folder": ".",
+      "path": ".venv",
+      "requirements": "requirements.txt",
+      "requires": [
+        "python"
+      ]
+    },
+    {
+      "name": "Lesson runner packages",
+      "type": "npm",
+      "folder": "lesson-runner",
+      "command": "ci",
+      "requires": [
+        "node"
+      ]
+    },
+    {
+      "name": "Runner tests",
+      "type": "npm-run",
+      "folder": "lesson-runner",
+      "script": "test",
+      "runTests": true,
+      "requires": [
+        "node"
+      ]
+    }
+  ],
+  "launch": {
+    "ide": "vscode",
+    "kind": "electron",
+    "folder": "lesson-runner"
+  }
+}
