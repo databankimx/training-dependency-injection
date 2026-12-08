@@ -1,0 +1,11 @@
+{
+  "title": "DataBank Logging",
+  "runtime": "csharp",
+  "languages": ["csharp"],
+  "packages": [
+    { "name": "Databank.Logging", "version": "2.0.1" }
+  ],
+  "minutes": 15,
+  "objective": "Run a C# program that logs through Databank.Logging, write messages at several levels, and log an exception with HandleException.",
+  "prerequisites": ["A Failure That Is Logged"]
+}

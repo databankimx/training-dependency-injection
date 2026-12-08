@@ -1,0 +1,7 @@
+{
+  "title": "Summary: Logging With Serilog and DataBank Logging",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall how a logger is passed as a part, how levels and templates decide what is written, and where DataBank's static logging calls belong.",
+  "prerequisites": ["DataBank Logging"]
+}

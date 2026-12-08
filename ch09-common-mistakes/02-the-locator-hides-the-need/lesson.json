@@ -1,0 +1,8 @@
+{
+  "title": "The Locator Hides the Need",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 12,
+  "objective": "See that a class using a locator fails only when it is used, and that a constructor makes the same need visible where the class is built.",
+  "prerequisites": ["The Service Locator"]
+}

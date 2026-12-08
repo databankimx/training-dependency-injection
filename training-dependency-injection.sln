@@ -2,43 +2,75 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch01-hard-coded-dependencies", "ch01-hard-coded-dependencies", "{5A1C0001-1000-4000-8000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch02-constructor-injection", "ch02-constructor-injection", "{5A1C0001-1000-4000-8000-000000000002}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch03-abstractions", "ch03-abstractions", "{5A1C0001-1000-4000-8000-000000000003}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch04-composition-root", "ch04-composition-root", "{5A1C0001-1000-4000-8000-000000000004}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch05-lifetimes", "ch05-lifetimes", "{5A1C0001-1000-4000-8000-000000000005}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch06-a-container", "ch06-a-container", "{5A1C0001-1000-4000-8000-000000000006}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch07-configuration", "ch07-configuration", "{5A1C0001-1000-4000-8000-000000000007}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch08-testing-with-injected-fakes", "ch08-testing-with-injected-fakes", "{5A1C0001-1000-4000-8000-000000000008}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch09-common-mistakes", "ch09-common-mistakes", "{5A1C0001-1000-4000-8000-000000000009}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ch10-logging-with-serilog-and-databank-logging", "ch10-logging-with-serilog-and-databank-logging", "{5A1C0001-1000-4000-8000-000000000010}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OrderApp", "samples\csharp\OrderApp\OrderApp.csproj", "{C0308B92-B737-472A-9A14-8A68E0B39AC6}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch01-01-the-service-that-makes-its-parts", "ch01-hard-coded-dependencies\01-the-service-that-makes-its-parts\main.csproj", "{E8DD048C-EE0A-5305-903A-CF8C6834D3A2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch01-01-the-service-that-makes-its-parts", "ch01-hard-coded-dependencies\01-the-service-that-makes-its-parts\ch01-01-the-service-that-makes-its-parts.csproj", "{E8DD048C-EE0A-5305-903A-CF8C6834D3A2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch01-02-why-a-test-cannot-avoid-the-card", "ch01-hard-coded-dependencies\02-why-a-test-cannot-avoid-the-card\main.csproj", "{C979F3A1-92B7-5BFF-B280-947771F910DA}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch01-02-why-a-test-cannot-avoid-the-card", "ch01-hard-coded-dependencies\02-why-a-test-cannot-avoid-the-card\ch01-02-why-a-test-cannot-avoid-the-card.csproj", "{C979F3A1-92B7-5BFF-B280-947771F910DA}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch02-01-passing-the-parts-in", "ch02-constructor-injection\01-passing-the-parts-in\main.csproj", "{225698E6-F20F-547F-B8C7-055F878E4751}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch02-01-passing-the-parts-in", "ch02-constructor-injection\01-passing-the-parts-in\ch02-01-passing-the-parts-in.csproj", "{225698E6-F20F-547F-B8C7-055F878E4751}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch02-02-swapping-a-part", "ch02-constructor-injection\02-swapping-a-part\main.csproj", "{8ED77DF1-E806-5894-975D-80AC48DDC082}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch02-02-swapping-a-part", "ch02-constructor-injection\02-swapping-a-part\ch02-02-swapping-a-part.csproj", "{8ED77DF1-E806-5894-975D-80AC48DDC082}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch03-02-a-clock-you-choose", "ch03-abstractions\02-a-clock-you-choose\main.csproj", "{31A0EAAC-66FB-598D-B44D-D71FA056D1F8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch03-02-a-clock-you-choose", "ch03-abstractions\02-a-clock-you-choose\ch03-02-a-clock-you-choose.csproj", "{31A0EAAC-66FB-598D-B44D-D71FA056D1F8}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch03-03-a-gateway-that-records", "ch03-abstractions\03-a-gateway-that-records\main.csproj", "{2CCBB422-2E7C-5448-A57C-D2B1E9451A70}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch03-03-a-gateway-that-records", "ch03-abstractions\03-a-gateway-that-records\ch03-03-a-gateway-that-records.csproj", "{2CCBB422-2E7C-5448-A57C-D2B1E9451A70}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch04-01-wiring-spread-out", "ch04-composition-root\01-wiring-spread-out\main.csproj", "{6F222BB3-2BA1-5C1A-9D3A-D24B868E1D89}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch04-01-wiring-spread-out", "ch04-composition-root\01-wiring-spread-out\ch04-01-wiring-spread-out.csproj", "{6F222BB3-2BA1-5C1A-9D3A-D24B868E1D89}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch04-02-one-place-to-wire", "ch04-composition-root\02-one-place-to-wire\main.csproj", "{51577BA3-F54F-5E38-A99B-9BD703EE7989}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch04-02-one-place-to-wire", "ch04-composition-root\02-one-place-to-wire\ch04-02-one-place-to-wire.csproj", "{51577BA3-F54F-5E38-A99B-9BD703EE7989}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch05-01-three-lifetimes", "ch05-lifetimes\01-three-lifetimes\main.csproj", "{C9628A79-7324-58B4-9EF9-ACA32A93B291}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch05-01-three-lifetimes", "ch05-lifetimes\01-three-lifetimes\ch05-01-three-lifetimes.csproj", "{C9628A79-7324-58B4-9EF9-ACA32A93B291}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch05-02-a-captive-dependency", "ch05-lifetimes\02-a-captive-dependency\main.csproj", "{77F32AF6-0E5E-5DB5-B5FD-0A754899C246}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch05-02-a-captive-dependency", "ch05-lifetimes\02-a-captive-dependency\ch05-02-a-captive-dependency.csproj", "{77F32AF6-0E5E-5DB5-B5FD-0A754899C246}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch06-01-registering-the-parts", "ch06-a-container\01-registering-the-parts\main.csproj", "{D0786DA0-FD5C-5701-BB66-B42271CE38A1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch06-01-registering-the-parts", "ch06-a-container\01-registering-the-parts\ch06-01-registering-the-parts.csproj", "{D0786DA0-FD5C-5701-BB66-B42271CE38A1}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch06-02-asking-for-an-order-service", "ch06-a-container\02-asking-for-an-order-service\main.csproj", "{5BED8963-2C63-57BE-9116-5C57A037CDB1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch06-02-asking-for-an-order-service", "ch06-a-container\02-asking-for-an-order-service\ch06-02-asking-for-an-order-service.csproj", "{5BED8963-2C63-57BE-9116-5C57A037CDB1}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch07-01-options-as-a-class", "ch07-configuration\01-options-as-a-class\main.csproj", "{4B7E2C10-8A3D-4F65-9C1B-2D7A9E5F0F01}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch07-01-options-as-a-class", "ch07-configuration\01-options-as-a-class\ch07-01-options-as-a-class.csproj", "{4B7E2C10-8A3D-4F65-9C1B-2D7A9E5F0F01}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch07-02-settings-through-the-container", "ch07-configuration\02-settings-through-the-container\main.csproj", "{6C9D3A21-1B4E-4A87-8D2C-3E8F0A6B1C02}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch07-02-settings-through-the-container", "ch07-configuration\02-settings-through-the-container\ch07-02-settings-through-the-container.csproj", "{6C9D3A21-1B4E-4A87-8D2C-3E8F0A6B1C02}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch07-03-checking-settings-early", "ch07-configuration\03-checking-settings-early\main.csproj", "{9A2F5E33-7C1D-4B09-A6E8-4F1B2C7D0E03}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch07-03-checking-settings-early", "ch07-configuration\03-checking-settings-early\ch07-03-checking-settings-early.csproj", "{9A2F5E33-7C1D-4B09-A6E8-4F1B2C7D0E03}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch08-01-fakes-for-the-parts", "ch08-testing-with-injected-fakes\01-fakes-for-the-parts\main.csproj", "{2F6B9C41-5D3E-4A8B-9E17-6C0D4F2A8B01}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch08-01-fakes-for-the-parts", "ch08-testing-with-injected-fakes\01-fakes-for-the-parts\ch08-01-fakes-for-the-parts.csproj", "{2F6B9C41-5D3E-4A8B-9E17-6C0D4F2A8B01}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch08-02-a-test-with-a-fake", "ch08-testing-with-injected-fakes\02-a-test-with-a-fake\main.csproj", "{8E1A4D72-3C5F-4B9E-A21D-7F3B5C9E0A02}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch08-02-a-test-with-a-fake", "ch08-testing-with-injected-fakes\02-a-test-with-a-fake\ch08-02-a-test-with-a-fake.csproj", "{8E1A4D72-3C5F-4B9E-A21D-7F3B5C9E0A02}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch08-03-a-test-of-the-saved-order", "ch08-testing-with-injected-fakes\03-a-test-of-the-saved-order\main.csproj", "{B5C3E90F-6A2D-4E71-8D4C-1A9F7E3B2C03}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch08-03-a-test-of-the-saved-order", "ch08-testing-with-injected-fakes\03-a-test-of-the-saved-order\ch08-03-a-test-of-the-saved-order.csproj", "{B5C3E90F-6A2D-4E71-8D4C-1A9F7E3B2C03}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch09-01-the-service-locator", "ch09-common-mistakes\01-the-service-locator\ch09-01-the-service-locator.csproj", "{5C8A1F30-2E7B-4D96-B1C4-9F3E6A0D7B01}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch09-02-the-locator-hides-the-need", "ch09-common-mistakes\02-the-locator-hides-the-need\ch09-02-the-locator-hides-the-need.csproj", "{A41E7C58-9B3D-4F20-8E65-2C7D1B9F4A02}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch09-03-a-circular-dependency", "ch09-common-mistakes\03-a-circular-dependency\ch09-03-a-circular-dependency.csproj", "{D7F2B6E9-4C1A-4E83-A90B-6B5E8D2C1F03}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch10-01-a-logger-you-pass-in", "ch10-logging-with-serilog-and-databank-logging\01-a-logger-you-pass-in\ch10-01-a-logger-you-pass-in.csproj", "{1C4E7A92-8B3F-4D15-A6E0-3F9B2D8C5A01}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch10-02-levels-and-messages", "ch10-logging-with-serilog-and-databank-logging\02-levels-and-messages\ch10-02-levels-and-messages.csproj", "{6E2B9D47-0F1A-4C83-9B5E-7A4D1C8F2E02}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ch10-03-a-failure-that-is-logged", "ch10-logging-with-serilog-and-databank-logging\03-a-failure-that-is-logged\ch10-03-a-failure-that-is-logged.csproj", "{C9A5F3E1-2D7B-4B60-8E94-5F1A6B3D9C03}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -122,8 +154,58 @@ Global
 		{B5C3E90F-6A2D-4E71-8D4C-1A9F7E3B2C03}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B5C3E90F-6A2D-4E71-8D4C-1A9F7E3B2C03}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B5C3E90F-6A2D-4E71-8D4C-1A9F7E3B2C03}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5C8A1F30-2E7B-4D96-B1C4-9F3E6A0D7B01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C8A1F30-2E7B-4D96-B1C4-9F3E6A0D7B01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C8A1F30-2E7B-4D96-B1C4-9F3E6A0D7B01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C8A1F30-2E7B-4D96-B1C4-9F3E6A0D7B01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A41E7C58-9B3D-4F20-8E65-2C7D1B9F4A02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A41E7C58-9B3D-4F20-8E65-2C7D1B9F4A02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A41E7C58-9B3D-4F20-8E65-2C7D1B9F4A02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A41E7C58-9B3D-4F20-8E65-2C7D1B9F4A02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D7F2B6E9-4C1A-4E83-A90B-6B5E8D2C1F03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7F2B6E9-4C1A-4E83-A90B-6B5E8D2C1F03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7F2B6E9-4C1A-4E83-A90B-6B5E8D2C1F03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7F2B6E9-4C1A-4E83-A90B-6B5E8D2C1F03}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C4E7A92-8B3F-4D15-A6E0-3F9B2D8C5A01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C4E7A92-8B3F-4D15-A6E0-3F9B2D8C5A01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C4E7A92-8B3F-4D15-A6E0-3F9B2D8C5A01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C4E7A92-8B3F-4D15-A6E0-3F9B2D8C5A01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E2B9D47-0F1A-4C83-9B5E-7A4D1C8F2E02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E2B9D47-0F1A-4C83-9B5E-7A4D1C8F2E02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E2B9D47-0F1A-4C83-9B5E-7A4D1C8F2E02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E2B9D47-0F1A-4C83-9B5E-7A4D1C8F2E02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C9A5F3E1-2D7B-4B60-8E94-5F1A6B3D9C03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9A5F3E1-2D7B-4B60-8E94-5F1A6B3D9C03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C9A5F3E1-2D7B-4B60-8E94-5F1A6B3D9C03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C9A5F3E1-2D7B-4B60-8E94-5F1A6B3D9C03}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E8DD048C-EE0A-5305-903A-CF8C6834D3A2} = {5A1C0001-1000-4000-8000-000000000001}
+		{C979F3A1-92B7-5BFF-B280-947771F910DA} = {5A1C0001-1000-4000-8000-000000000001}
+		{225698E6-F20F-547F-B8C7-055F878E4751} = {5A1C0001-1000-4000-8000-000000000002}
+		{8ED77DF1-E806-5894-975D-80AC48DDC082} = {5A1C0001-1000-4000-8000-000000000002}
+		{31A0EAAC-66FB-598D-B44D-D71FA056D1F8} = {5A1C0001-1000-4000-8000-000000000003}
+		{2CCBB422-2E7C-5448-A57C-D2B1E9451A70} = {5A1C0001-1000-4000-8000-000000000003}
+		{6F222BB3-2BA1-5C1A-9D3A-D24B868E1D89} = {5A1C0001-1000-4000-8000-000000000004}
+		{51577BA3-F54F-5E38-A99B-9BD703EE7989} = {5A1C0001-1000-4000-8000-000000000004}
+		{C9628A79-7324-58B4-9EF9-ACA32A93B291} = {5A1C0001-1000-4000-8000-000000000005}
+		{77F32AF6-0E5E-5DB5-B5FD-0A754899C246} = {5A1C0001-1000-4000-8000-000000000005}
+		{D0786DA0-FD5C-5701-BB66-B42271CE38A1} = {5A1C0001-1000-4000-8000-000000000006}
+		{5BED8963-2C63-57BE-9116-5C57A037CDB1} = {5A1C0001-1000-4000-8000-000000000006}
+		{4B7E2C10-8A3D-4F65-9C1B-2D7A9E5F0F01} = {5A1C0001-1000-4000-8000-000000000007}
+		{6C9D3A21-1B4E-4A87-8D2C-3E8F0A6B1C02} = {5A1C0001-1000-4000-8000-000000000007}
+		{9A2F5E33-7C1D-4B09-A6E8-4F1B2C7D0E03} = {5A1C0001-1000-4000-8000-000000000007}
+		{2F6B9C41-5D3E-4A8B-9E17-6C0D4F2A8B01} = {5A1C0001-1000-4000-8000-000000000008}
+		{8E1A4D72-3C5F-4B9E-A21D-7F3B5C9E0A02} = {5A1C0001-1000-4000-8000-000000000008}
+		{B5C3E90F-6A2D-4E71-8D4C-1A9F7E3B2C03} = {5A1C0001-1000-4000-8000-000000000008}
+		{5C8A1F30-2E7B-4D96-B1C4-9F3E6A0D7B01} = {5A1C0001-1000-4000-8000-000000000009}
+		{A41E7C58-9B3D-4F20-8E65-2C7D1B9F4A02} = {5A1C0001-1000-4000-8000-000000000009}
+		{D7F2B6E9-4C1A-4E83-A90B-6B5E8D2C1F03} = {5A1C0001-1000-4000-8000-000000000009}
+		{1C4E7A92-8B3F-4D15-A6E0-3F9B2D8C5A01} = {5A1C0001-1000-4000-8000-000000000010}
+		{6E2B9D47-0F1A-4C83-9B5E-7A4D1C8F2E02} = {5A1C0001-1000-4000-8000-000000000010}
+		{C9A5F3E1-2D7B-4B60-8E94-5F1A6B3D9C03} = {5A1C0001-1000-4000-8000-000000000010}
 	EndGlobalSection
 EndGlobal

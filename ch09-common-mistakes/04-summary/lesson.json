@@ -1,0 +1,7 @@
+{
+  "title": "Summary: Common Mistakes",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall why a service locator hides needs, how a constructor shows them, and how a circular dependency is refused and broken.",
+  "prerequisites": ["A Circular Dependency"]
+}

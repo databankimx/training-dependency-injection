@@ -1,0 +1,12 @@
+{
+  "title": "Levels and Messages",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "packages": [
+    { "name": "Serilog", "version": "4.4.0" },
+    { "name": "Serilog.Sinks.Console", "version": "6.1.1" }
+  ],
+  "minutes": 12,
+  "objective": "Use the minimum level to drop Debug messages, and choose Information or Warning for a success or a refused order.",
+  "prerequisites": ["A Logger You Pass In"]
+}

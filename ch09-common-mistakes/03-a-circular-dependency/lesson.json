@@ -1,0 +1,11 @@
+{
+  "title": "A Circular Dependency",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "packages": [
+    { "name": "Microsoft.Extensions.DependencyInjection", "version": "10.0.0" }
+  ],
+  "minutes": 10,
+  "objective": "Recognise a circular dependency, and see how the built-in and small containers each refuse to build the loop.",
+  "prerequisites": ["The Locator Hides the Need"]
+}
