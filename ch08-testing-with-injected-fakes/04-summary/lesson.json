@@ -1,0 +1,7 @@
+{
+  "title": "Summary: Testing With Injected Fakes",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall how a fake stands in for a part, how a test arranges the order service with fakes, and why each test checks one claim.",
+  "prerequisites": ["A Test of the Saved Order"]
+}

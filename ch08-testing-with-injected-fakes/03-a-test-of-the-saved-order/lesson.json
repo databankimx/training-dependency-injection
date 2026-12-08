@@ -1,0 +1,10 @@
+{
+  "title": "A Test of the Saved Order",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "checks": "tests",
+  "edit": "none",
+  "minutes": 12,
+  "objective": "Read two tests that check a saved order's total and time, and the confirmation sent to the customer, and see both pass.",
+  "prerequisites": ["A Test With a Fake"]
+}

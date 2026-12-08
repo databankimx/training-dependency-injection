@@ -278,11 +278,13 @@
   // The file drop-down: the step's main file for the active language, and prompt.md when the step has one.
   function renderFileSelect() {
     const code = state.code;
-    ui.fileSelect.hidden = code === null || (code.prompt === null && code.tests === null && code.library === null);
-    if (code === null) return;
+    if (code === null) {
+      ui.fileSelect.hidden = true;
+      return;
+    }
     const ext = code.active ? EXTENSIONS[code.active] : 'txt';
     const editedName = code.edit === 'test' ? `test.${ext}` : code.edit === 'library' ? (code.libraryFileNames?.[code.active] ?? `${code.libraryName}.${ext}`) : `main.${ext}`;
-    const options = code.edit === 'none' ? [] : [['code', editedName]];
+    const options = code.edit === 'none' ? [['code', `${editedName} (read-only)`]] : [['code', editedName]];
     if (code.prompt !== null) options.push(['prompt', 'prompt.md']);
     if (code.tests !== null) options.push(['tests', code.active ? `test.${EXTENSIONS[code.active]} (read-only)` : 'test file (read-only)']);
     const libraryNames = code.active && code.library ? Object.keys(code.library[code.active] ?? {}) : [];
@@ -296,14 +298,16 @@
         return option;
       }),
     );
+    ui.fileSelect.hidden = options.length < 2;
   }
 
   // The read-only views: a step's test file, and the library files it lists. The learner reads them and does not edit.
   function isReadOnlyView(code) {
-    return code.file === 'tests' || code.file.startsWith('library:');
+    return code.file === 'tests' || code.file.startsWith('library:') || (code.edit === 'none' && code.file === 'code');
   }
 
   function readOnlyText(code) {
+    if (code.file === 'code') return code.edits[code.active] ?? '';
     if (code.file === 'tests') return code.tests?.[code.active] ?? '';
     const name = code.file.slice('library:'.length);
     return code.library?.[code.active]?.[name] ?? '';
@@ -808,7 +812,9 @@
 
   function outputMessage(lesson) {
     if (lesson.kind === 'chapter') return 'This is a chapter introduction. There is no code to run.';
-    if (lesson.languages.length > 0) return 'Press Run to run this step in the language you chose.';
+    if (lesson.languages.length > 0) {
+      return lesson.isTest ? 'Press Test to run the tests for this step in the language you chose.' : 'Press Run to run this step in the language you chose.';
+    }
     return 'This step has no code to run.';
   }
 

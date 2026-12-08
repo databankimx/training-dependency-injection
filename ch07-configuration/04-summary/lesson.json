@@ -1,0 +1,7 @@
+{
+  "title": "Summary: Configuration",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall how settings reach a part through its constructor, how the container supplies them, and where a wrong setting is caught.",
+  "prerequisites": ["Checking Settings Early"]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "A Test With a Fake",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "checks": "tests",
+  "edit": "none",
+  "minutes": 14,
+  "objective": "Read two tests that use fakes to check a refused order and a declined payment, and see both pass.",
+  "prerequisites": ["Fakes for the Parts"]
+}

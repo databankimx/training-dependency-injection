@@ -1,0 +1,12 @@
+{
+  "title": "Settings Through the Container",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "packages": [
+    { "name": "Microsoft.Extensions.DependencyInjection", "version": "10.0.0" },
+    { "name": "Microsoft.Extensions.Options", "version": "10.0.0" }
+  ],
+  "minutes": 14,
+  "objective": "Register settings with the container, and build two stores from the same code that differ only in their settings.",
+  "prerequisites": ["Options as a Class"]
+}

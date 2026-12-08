@@ -1,0 +1,11 @@
+{
+  "title": "Options as a Class",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "packages": [
+    { "name": "Microsoft.Extensions.Options", "version": "10.0.0" }
+  ],
+  "minutes": 12,
+  "objective": "Give a part its settings through its constructor, using an options class, and build the parts by hand.",
+  "prerequisites": ["Asking for an Order Service"]
+}
