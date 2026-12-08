@@ -184,6 +184,12 @@ For Python IntelliSense and the editor's test runner, choose the `.venv` interpr
 
 The chapter called **Appendix** has the framework cheat sheet. It has no exercises.
 
+## The DataBank NuGet feed
+
+Only DataBank IMX developers can reach the DataBank NuGet feed. Chapter 10's DataBank Logging step needs it. Everyone else can skip that step.
+
+If a DataBank GitHub administrator has given you a token, open the training setup utility, choose Environment Setup, then NuGet feed..., and paste the token. The utility saves it as the user environment variable `DATABANKIMX_NUGET_PAT` and updates your NuGet.Config to read that variable, so the token isn't written into a file.
+
 ## Your progress
 
 The runner saves your progress as you go, in a file outside the repository, so it's never committed:
