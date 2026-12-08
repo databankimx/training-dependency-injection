@@ -40,9 +40,6 @@ test('a shadow sample in an examples block is colored, and its faded text keeps 
     '```python',
     'total = {{ghost}}sum(values){{/ghost}}',
     '```',
-    '```javascript',
-    'const total = {{ghost}}sum(values);{{/ghost}}',
-    '```',
     '~~~',
     '',
   ].join('\n');
@@ -52,7 +49,6 @@ test('a shadow sample in an examples block is colored, and its faded text keeps 
   assert.match(html, /class="hljs-/);
   assert.match(html, /data-language="csharp"/);
   assert.match(html, /data-language="python"/);
-  assert.match(html, /data-language="javascript"/);
 });
 
 test('the faded spans never break an HTML tag, even when a highlight token is split', () => {

@@ -113,20 +113,19 @@ test('quiz text is escaped', () => {
 test('an examples block renders one pane per language, with tabs', () => {
   const md = createRenderer();
   const html = md.render(
-    '~~~examples\n```csharp\nConsole.WriteLine(1);\n```\n```python\nprint(1)\n```\n```javascript\nconsole.log(1);\n```\n~~~\n',
+    '~~~examples\n```csharp\nConsole.WriteLine(1);\n```\n```python\nprint(1)\n```\n~~~\n',
   );
   assert.match(html, /data-examples/);
   assert.match(html, /data-language="csharp"/);
   assert.match(html, /data-language="python"/);
-  assert.match(html, /data-language="javascript"/);
   assert.match(html, /<pre><code class="language-python">print\(1\)/);
 });
 
 test('an examples block missing a language is reported as an error unless a note says why', () => {
   const md = createRenderer();
-  const html = md.render('~~~examples\n```csharp\nx\n```\n```python\ny\n```\n~~~\n');
+  const html = md.render('~~~examples\n```python\ny\n```\n~~~\n');
   assert.match(html, /quiz-error/);
-  assert.match(html, /missing JavaScript/);
+  assert.match(html, /missing C#/);
 });
 
 test('an examples block with a note may show only the languages it has', () => {

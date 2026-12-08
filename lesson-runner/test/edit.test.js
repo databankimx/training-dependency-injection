@@ -19,7 +19,7 @@ function tempFolder(label) {
 // A course folder with the library in both languages, as the tutorial lays it out.
 function fakeCourse() {
   const root = tempFolder('course');
-  const py = path.join(root, 'samples', 'python', 'invoicing');
+  const py = path.join(root, 'samples', 'python', 'orderapp');
   const js = path.join(root, 'samples', 'javascript', 'invoicing');
   fs.mkdirSync(py, { recursive: true });
   fs.mkdirSync(js, { recursive: true });
@@ -38,8 +38,7 @@ test('a test step writes the test file name, and other steps write main', () => 
 
 test('a library edit replaces the library file inside the run folder', () => {
   const dir = path.join('run-folder');
-  assert.equal(codeTargetPath(dir, 'python', 'library', 'invoice'), path.join(dir, 'invoicing', 'invoice.py'));
-  assert.equal(codeTargetPath(dir, 'javascript', 'library', 'invoice'), path.join(dir, 'invoicing', 'invoice.js'));
+  assert.equal(codeTargetPath(dir, 'python', 'library', 'invoice'), path.join(dir, 'orderapp', 'invoice.py'));
 });
 
 test('without a library edit, the code goes beside the test or main file, never into the library copy', () => {
@@ -54,10 +53,10 @@ test('a Python library edit copies the package into the run folder, and a main e
   const mainRun = tempFolder('run-main');
   try {
     prepareRunFolder('python', libraryRun, course, 'library');
-    assert.equal(fs.readFileSync(path.join(libraryRun, 'invoicing', 'invoice.py'), 'utf8'), 'LIBRARY = "python"\n');
+    assert.equal(fs.readFileSync(path.join(libraryRun, 'orderapp', 'invoice.py'), 'utf8'), 'LIBRARY = "python"\n');
 
     prepareRunFolder('python', mainRun, course, 'main');
-    assert.equal(fs.existsSync(path.join(mainRun, 'invoicing')), false);
+    assert.equal(fs.existsSync(path.join(mainRun, 'orderapp')), false);
   } finally {
     fs.rmSync(course, { recursive: true, force: true });
     fs.rmSync(libraryRun, { recursive: true, force: true });

@@ -11,12 +11,13 @@ const path = require('node:path');
 const { libraryExtension, libraryFilePath } = require('../core/library');
 
 test('each language finds its library file in its own folder', () => {
-  assert.equal(libraryFilePath('/course', 'python', 'invoice'), path.join('/course', 'samples', 'python', 'invoicing', 'invoice.py'));
-  assert.equal(libraryFilePath('/course', 'javascript', 'invoice'), path.join('/course', 'samples', 'javascript', 'invoicing', 'invoice.js'));
+  assert.equal(libraryFilePath('/course', 'python', 'invoice'), path.join('/course', 'samples', 'python', 'orderapp', 'invoice.py'));
+  assert.equal(libraryFilePath('/course', 'csharp', 'invoice'), path.join('/course', 'samples', 'csharp', 'OrderApp', 'invoice.cs'));
 });
 
-test('a language with no library folder has no library path yet', () => {
-  assert.match(libraryFilePath('/course', 'csharp', 'invoice'), /Invoices\.cs$/);
+test('a language with no library folder has no library path', () => {
+  assert.equal(libraryFilePath('/course', 'javascript', 'invoice'), null);
+  assert.equal(libraryExtension('javascript'), null);
   assert.equal(libraryExtension('csharp'), 'cs');
   assert.equal(libraryExtension('python'), 'py');
 });
@@ -30,7 +31,6 @@ test('a lesson name that leaves the library folder is refused', () => {
 test('a comment goes on the first line that has the text, in the language comment style', () => {
   const { markLine } = require('../core/library');
   assert.equal(markLine('a\n  x + 5000\nb', 'python', '+ 5000', 'TODO'), 'a\n  x + 5000  # TODO\nb');
-  assert.equal(markLine('x + 5000;', 'javascript', '+ 5000', 'TODO'), 'x + 5000;  // TODO');
   assert.equal(markLine('x + 5000\r\nb', 'csharp', '+ 5000', 'TODO'), 'x + 5000  // TODO\r\nb');
 });
 

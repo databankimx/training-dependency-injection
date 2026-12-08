@@ -73,10 +73,11 @@ test('the chapters of each part are grouped in the order the parts give', () => 
   );
 });
 
-test('the real course lists every chapter folder in exactly one part', () => {
+test('the real course has no parts.json, so its chapters form one untitled group', () => {
   const chapters = loadCatalog(courseRoot);
-  const parts = checkParts(readParts(courseRoot), chapters.map((chapter) => chapter.id));
-  assert.ok(parts !== null, 'the course has a parts.json');
-  const grouped = groupByPart(summarize(chapters), parts);
-  assert.equal(grouped.reduce((count, part) => count + part.chapters.length, 0), chapters.length);
+  assert.equal(readParts(courseRoot), null);
+  const grouped = groupByPart(summarize(chapters), null);
+  assert.equal(grouped.length, 1);
+  assert.equal(grouped[0].title, null);
+  assert.equal(grouped[0].chapters.length, chapters.length);
 });

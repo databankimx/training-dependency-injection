@@ -24,7 +24,6 @@ test('examples fences read their flags in any order, and other fences are not ex
 const ALL_LANGUAGES = [
   '```csharp\nConsole.WriteLine(1);\n```',
   '```python\nprint(1)\n```',
-  '```javascript\nconsole.log(1);\n```',
 ].join('\n');
 
 test('a readonly block renders its tabs with no editor and no Run button', () => {
@@ -62,6 +61,6 @@ test('the Source pane takes the first block that is not readonly', () => {
 
 test('read-only examples are colored like the other code blocks', () => {
   const md = createRenderer();
-  const html = md.render('~~~examples readonly\n```csharp\nConsole.WriteLine(1);\n```\n```python\nprint("hi")\n```\n```javascript\nconsole.log(1);\n```\n~~~\n');
+  const html = md.render('~~~examples readonly\n```csharp\nConsole.WriteLine(1);\n```\n```python\nprint("hi")\n```\n~~~\n');
   assert.match(html, /<pre class="example-readonly"><code class="language-python"><span class="hljs-/);
 });

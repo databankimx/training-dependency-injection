@@ -218,7 +218,7 @@ test('a declared sample package that is not installed is reported by name', () =
     const problem = prerequisiteProblem('javascript', root);
     assert.match(problem, /js-yaml/);
     assert.doesNotMatch(problem, /csv-parse/);
-    assert.match(problem, /npm install in the training-unit-testing folder/);
+    assert.match(problem, /npm install in the tutorial folder/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

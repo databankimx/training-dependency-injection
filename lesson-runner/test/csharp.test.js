@@ -53,15 +53,15 @@ test('C# results come from the TRX report', () => {
   assert.deepEqual(parseTestResults('csharp', { reportText: TRX }), parseTrx(TRX));
 });
 
-test('a C# library edit writes into the run folder\'s copy of Invoices.cs', () => {
-  assert.equal(codeTargetPath('run', 'csharp', 'library', 'invoice'), path.join('run', 'invoicing', 'Invoices.cs'));
-  assert.equal(libraryFileName('csharp', 'invoice'), 'Invoices.cs');
+test('a C# library edit writes into the run folder\'s copy of the OrderApp library', () => {
+  assert.equal(codeTargetPath('run', 'csharp', 'library', 'invoice'), path.join('run', 'orderapp', 'invoice.cs'));
+  assert.equal(libraryFileName('csharp', 'invoice'), 'invoice.cs');
   assert.equal(libraryFileName('python', 'invoice'), 'invoice.py');
   assert.equal(libraryFileName('csharp', null), null);
 });
 
 test('a C# test project references NUnit and the library, and a copied library is kept out of its own build', () => {
-  const text = csharpProjectText('/course/samples/csharp/Invoicing/Invoicing.csproj', { test: true });
+  const text = csharpProjectText('/course/samples/csharp/OrderApp/OrderApp.csproj', { test: true });
   assert.match(text, /<IsTestProject>true<\/IsTestProject>/);
   assert.match(text, /<PackageReference Include="NUnit" Version="4\.6\.1" \/>/);
   assert.match(text, /<PackageReference Include="NUnit3TestAdapter" Version="6\.3\.1" \/>/);
@@ -72,8 +72,8 @@ test('a C# test project references NUnit and the library, and a copied library i
   assert.doesNotMatch(text, /OutputType/);
   assert.doesNotMatch(text, /Compile Remove/);
 
-  const copied = csharpProjectText('/run/invoicing/Invoicing.csproj', { copied: true });
-  assert.match(copied, /<Compile Remove="invoicing\/\*\*" \/>/);
+  const copied = csharpProjectText('/run/orderapp/OrderApp.csproj', { copied: true });
+  assert.match(copied, /<Compile Remove="orderapp\/\*\*" \/>/);
   assert.match(copied, /<OutputType>Exe<\/OutputType>/);
   assert.doesNotMatch(copied, /PackageReference/);
 });
@@ -82,8 +82,8 @@ test('a C# test step removes the main file an earlier shape left behind, so it i
   const course = fs.mkdtempSync(path.join(os.tmpdir(), 'csharp-course-'));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'csharp-run-'));
   try {
-    fs.mkdirSync(path.join(course, 'samples', 'csharp', 'Invoicing'), { recursive: true });
-    fs.writeFileSync(path.join(course, 'samples', 'csharp', 'Invoicing', 'Invoicing.csproj'), '<Project />');
+    fs.mkdirSync(path.join(course, 'samples', 'csharp', 'OrderApp'), { recursive: true });
+    fs.writeFileSync(path.join(course, 'samples', 'csharp', 'OrderApp', 'OrderApp.csproj'), '<Project />');
     fs.writeFileSync(path.join(dir, 'main.cs'), 'stale');
     fs.writeFileSync(path.join(dir, 'test.cs'), 'learner test');
 

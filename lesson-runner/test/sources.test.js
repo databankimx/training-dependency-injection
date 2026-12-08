@@ -20,9 +20,6 @@ const lesson = [
   '```python',
   'print("one")',
   '```',
-  '```javascript',
-  'console.log("one");',
-  '```',
   '~~~',
   '',
   '~~~examples',
@@ -35,7 +32,7 @@ const lesson = [
 
 test('the source is the code of the first examples block, for each language', () => {
   const source = sourceFromExamples(lesson);
-  assert.deepEqual(Object.keys(source), ['csharp', 'python', 'javascript']);
+  assert.deepEqual(Object.keys(source), ['csharp', 'python']);
   assert.equal(source.python, 'print("one")\n');
 });
 
