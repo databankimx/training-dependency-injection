@@ -3,7 +3,7 @@
   "name": "Dependency Injection in C# and Python",
   "folder": "training-dependency-injection",
   "repoUrl": "https://github.com/databankimx/training-dependency-injection.git",
-  "branch": "dev",
+  "branch": "main",
   "baseDirectory": "C:\\Development\\training",
   "runTests": true,
   "installs": {
