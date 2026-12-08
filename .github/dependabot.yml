@@ -1,0 +1,69 @@
+version: 2
+updates:
+  # npm dependencies for the lesson-runner app
+  - package-ecosystem: "npm"
+    directory: "/lesson-runner"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "javascript"
+    groups:
+      # Bundle low-risk minor/patch bumps into one PR; major bumps stay separate
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # NuGet dependencies for the sample order application and every lesson project
+  - package-ecosystem: "nuget"
+    directories:
+      - "/samples/csharp/OrderApp"
+      - "/ch*/*"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "csharp"
+    groups:
+      # Bundle low-risk minor/patch bumps into one PR; major bumps stay separate
+      nuget-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+  # Python packages for the samples and tests (requirements.txt at the repo root)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "python"
+    groups:
+      python-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+  # GitHub Actions used in workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "github-actions"
+    groups:
+      # Bundle all GitHub Actions updates into a single PR
+      github-actions:
+        patterns:
+          - "*"
