@@ -1,3 +1,5 @@
+#:project ../../samples/csharp/OrderApp/OrderApp.csproj
+
 using System;
 
 // Transient: a new ticket every time one is asked for.

@@ -1,3 +1,5 @@
+#:project ../../samples/csharp/OrderApp/OrderApp.csproj
+
 using System;
 using OrderApp;
 using OrderApp.Adapters;

@@ -102,6 +102,14 @@ const TEST_PACKAGES = [
 // The project file for the learner's C# code. A test step gets a test project with NUnit. A copied library, in the run folder,
 // is kept out of the build's own sources, because the project reference already builds it. The library's full path is
 // escaped for XML, so a path with spaces or an ampersand still works.
+// The code the run folder gets. A C# file can start with #: directives, which let it build on its own in Visual Studio Code.
+// The runner's project file already references the library and any packages, and the compiler rejects #: lines in a project,
+// so those lines are left out of the copy the runner builds. The learner's file keeps them.
+function runnableCode(language, code) {
+  if (language !== 'csharp') return code;
+  return code.split('\n').filter((line) => !line.startsWith('#:')).join('\n');
+}
+
 function csharpProjectText(libraryProject, options = {}) {
   const reference = libraryProject
     .replace(/&/g, '&amp;')
@@ -124,6 +132,11 @@ function csharpProjectText(libraryProject, options = {}) {
     for (const [name, version] of TEST_PACKAGES) lines.push(`    <PackageReference Include="${name}" Version="${version}" />`);
     lines.push('  </ItemGroup>', '');
   }
+  if (options.packages && options.packages.length > 0) {
+    lines.push('  <ItemGroup>');
+    for (const p of options.packages) lines.push(`    <PackageReference Include="${p.name}" Version="${p.version}" />`);
+    lines.push('  </ItemGroup>', '');
+  }
   lines.push('  <ItemGroup>', `    <ProjectReference Include="${reference}" />`, '  </ItemGroup>', '');
   if (options.copied) lines.push('  <ItemGroup>', '    <Compile Remove="orderapp/**" />', '  </ItemGroup>', '');
   lines.push('</Project>', '');
@@ -133,7 +146,7 @@ function csharpProjectText(libraryProject, options = {}) {
 // Gets a run folder ready for a language before its code is written. C# gets its project file, and a library edit gets a copy
 // of the C# library. JavaScript always gets a copy of the library. A Python library edit gets a copy of the Python package. A
 // Python run with no library edit needs nothing, because PYTHONPATH already points at the library.
-function prepareRunFolder(language, dir, courseRoot, edit, isTest = false) {
+function prepareRunFolder(language, dir, courseRoot, edit, isTest = false, packages = []) {
   if (language === 'csharp') {
     // The project compiles every .cs file in the folder, so a file left by an earlier shape of the step would be compiled too,
     // and a duplicate type fails the build. Remove the file this run does not use.
@@ -148,7 +161,7 @@ function prepareRunFolder(language, dir, courseRoot, edit, isTest = false) {
       });
       libraryProject = path.join(dir, 'orderapp', 'OrderApp.csproj');
     }
-    fs.writeFileSync(path.join(dir, CSHARP_PROJECT_FILE), csharpProjectText(libraryProject, { test: isTest, copied }), 'utf8');
+    fs.writeFileSync(path.join(dir, CSHARP_PROJECT_FILE), csharpProjectText(libraryProject, { test: isTest, copied, packages }), 'utf8');
   }
   if (language === 'javascript') {
     fs.cpSync(libraryJavaScriptFolderFor(courseRoot), path.join(dir, 'invoicing'), { recursive: true, force: true });
@@ -206,6 +219,7 @@ function commandFor(language, file, environment) {
 }
 
 module.exports = {
+  runnableCode,
   FILE_NAMES,
   CSHARP_RUN_ARGS,
   codeTargetPath,

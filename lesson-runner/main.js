@@ -28,7 +28,7 @@ const {
 } = require('./core/state');
 const { loadWindowState, saveWindowState, isVisibleOn } = require('./core/window-state');
 const { probeAll } = require('./core/toolchains');
-const { FILE_NAMES, codeTargetPath, commandFor, environmentFor, prepareRunFolder, runEnvironment, runFolderFor, prerequisiteProblem } = require('./core/run');
+const { FILE_NAMES, codeTargetPath, commandFor, environmentFor, prepareRunFolder, runEnvironment, runFolderFor, prerequisiteProblem, runnableCode } = require('./core/run');
 const { syntaxCommand, parseDiagnostics, outputMatches } = require('./core/check');
 const { testCommandFor, parseTestResults, summarizeTests, TEST_FILE_NAMES, prettifyXml } = require('./core/tests');
 const { FILE_TYPE_KEY, USER_CHOICE_KEY, commandForFile, parseRegistryValue } = require('./core/editor');
@@ -321,10 +321,10 @@ async function startRun(sender, lessonId, language, code, sample = false) {
   if (problem) throw new Error(problem);
   const dir = runFolderFor(language, lessonId, courseRoot, app.getPath('userData'));
   fs.mkdirSync(dir, { recursive: true });
-  prepareRunFolder(language, dir, courseRoot, item.edit, isTestStep(item));
+  prepareRunFolder(language, dir, courseRoot, item.edit, isTestStep(item), item.packages);
   const target = codeTargetPath(dir, language, item.edit, item.library[0]);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, code, 'utf8');
+  fs.writeFileSync(target, runnableCode(language, code), 'utf8');
   const file = path.relative(dir, target);
   const isTest = !sample && isTestStep(item);
   const testRun = isTest ? testCommandFor(language, environmentFor(courseRoot)) : null;
@@ -404,10 +404,10 @@ function writeSource(lessonId, language, code) {
   if (problem) throw new Error(problem);
   const dir = runFolderFor(language, lessonId, courseRoot, app.getPath('userData'));
   fs.mkdirSync(dir, { recursive: true });
-  prepareRunFolder(language, dir, courseRoot, item.edit, isTestStep(item));
+  prepareRunFolder(language, dir, courseRoot, item.edit, isTestStep(item), item.packages);
   const target = codeTargetPath(dir, language, item.edit, item.library[0]);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, code, 'utf8');
+  fs.writeFileSync(target, runnableCode(language, code), 'utf8');
   const file = path.relative(dir, target);
   return { item, dir, file };
 }

@@ -1,0 +1,7 @@
+{
+  "title": "Inside Two Containers",
+  "runtime": "none",
+  "minutes": 10,
+  "objective": "Match each job of the built-in container to its equivalent in the small Python container, and read how the small one builds an object from its constructor.",
+  "prerequisites": ["Asking for an Order Service"]
+}

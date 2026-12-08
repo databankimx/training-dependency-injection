@@ -8,6 +8,8 @@ The order application from the samples folder already has this design. Its `Orde
 
 This chapter has two steps and a summary. The code for each step is broken into pieces in the lesson. The whole program is in the Source tab, in C# and in Python, so you can run it there.
 
+**Running the C# steps in Visual Studio or VS Code.** Each C# step has its own project file, `main.csproj`, in its step folder. In Visual Studio, open `training-dependency-injection.sln` and set the step's project as the startup project. In VS Code, open the repository folder, and choose Run project associated with this file on the step's `main.cs`. The first lines of each C# file point at the `OrderApp` library, so the file also runs on its own. The output is the same as in the Source tab.
+
 **Libraries.** The examples use the order application from the samples folder, in both languages. No other packages are needed.
 
 ---

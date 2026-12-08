@@ -1,3 +1,5 @@
+#:project ../../samples/csharp/OrderApp/OrderApp.csproj
+
 using System;
 
 // A storefront that lives for the whole program. It is given one scope when it is made, and keeps it.

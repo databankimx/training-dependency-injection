@@ -1,0 +1,11 @@
+{
+  "title": "Asking for an Order Service",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "packages": [
+    { "name": "Microsoft.Extensions.DependencyInjection", "version": "10.0.0" }
+  ],
+  "minutes": 14,
+  "objective": "Ask a container for an order service, and see from two orders that a singleton registration shares one stock table between them.",
+  "prerequisites": ["Registering the Parts"]
+}

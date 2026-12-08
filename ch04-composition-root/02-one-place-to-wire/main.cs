@@ -1,3 +1,5 @@
+#:project ../../samples/csharp/OrderApp/OrderApp.csproj
+
 using System;
 using System.Collections.Generic;
 using OrderApp;

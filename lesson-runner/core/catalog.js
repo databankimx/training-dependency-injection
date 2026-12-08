@@ -59,6 +59,10 @@ function loadCatalog(courseRoot) {
         section: meta.section ?? null,
         dir: stepDir,
         languages: Array.isArray(meta.languages) ? meta.languages : [],
+        // NuGet packages the C# project of this step references, as { name, version }. Other languages ignore them.
+        packages: Array.isArray(meta.packages)
+          ? meta.packages.filter((p) => p && /^[A-Za-z0-9.]+$/.test(p.name) && /^[A-Za-z0-9.\-]+$/.test(p.version))
+          : [],
         expected: typeof meta.expected === 'string' ? meta.expected : null,
         checks: meta.checks === 'tests' ? 'tests' : null,
         edit: ['main', 'test', 'library', 'none'].includes(meta.edit) ? meta.edit : 'main',

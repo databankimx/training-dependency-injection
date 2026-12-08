@@ -54,6 +54,8 @@ The two steps in this chapter show the problem from two sides. The first shows t
 
 This chapter has two steps and a summary. The code for each step is broken into pieces in the lesson, and the whole program is in the Source tab, in C# and in Python, so you can run it and see the output yourself.
 
+**Running the C# steps in Visual Studio or VS Code.** Each C# step has its own project file, `main.csproj`, in its step folder. In Visual Studio, open `training-dependency-injection.sln` and set the step's project as the startup project. In VS Code, open the repository folder, and choose Run project associated with this file on the step's `main.cs`. The first lines of each C# file point at the `OrderApp` library, so the file also runs on its own. The output is the same as in the Source tab.
+
 **Libraries.** This chapter uses the order application's models from the samples folder. It does not use any other packages.
 
 ---
