@@ -9,35 +9,49 @@
   "installs": {
     "git": {
       "install": true,
+      "required": true,
+      "description": "Git, used to download and update this tutorial's code.",
       "winget": "Git.Git"
     },
     "powershell7": {
       "install": true,
+      "required": false,
+      "description": "PowerShell 7, the shell that runs this tutorial's scripts.",
       "pinned": "7",
       "winget": "Microsoft.PowerShell"
     },
     "node": {
       "install": true,
+      "required": true,
+      "description": "Node.js 24 or newer, used by the lesson runner and its npm packages.",
       "pinned": "24",
       "orNewer": true,
       "winget": "OpenJS.NodeJS.LTS"
     },
     "python": {
       "install": true,
+      "required": true,
+      "description": "Python 3.12, used for this tutorial's Python code and virtual environment.",
       "pinned": "3.12",
       "sideBySide": true,
       "winget": "Python.Python.3.12"
     },
     "dotnet": {
       "install": true,
+      "required": true,
+      "description": "The .NET 10 SDK, used to build and run the C# projects.",
       "pinned": "10",
       "winget": "Microsoft.DotNet.SDK.10"
     },
     "vcRuntime": {
-      "install": true
+      "install": true,
+      "required": true,
+      "description": "Visual C++ runtime, needed by Node.js and the Electron lesson runner."
     },
     "vscode": {
       "install": true,
+      "required": false,
+      "description": "Visual Studio Code, the editor used in this tutorial, with its extensions.",
       "winget": "Microsoft.VisualStudioCode",
       "extensions": [
         "ms-dotnettools.csharp",
@@ -47,17 +61,23 @@
     },
     "notepadPlusPlus": {
       "install": true,
+      "required": false,
+      "description": "Notepad++, a simple text editor for viewing files.",
       "winget": "Notepad++.Notepad++"
     },
     "visualStudio": {
       "install": false,
+      "required": false,
+      "description": "Visual Studio Community with the workloads this tutorial uses.",
       "pinned": "17",
       "workloads": [
         "Microsoft.VisualStudio.Workload.ManagedDesktop"
       ]
     },
     "buildTools": {
-      "install": false
+      "install": false,
+      "required": false,
+      "description": "Visual Studio Build Tools with the C++ workload, for native builds."
     }
   },
   "steps": [
