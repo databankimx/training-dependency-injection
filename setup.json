@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "name": "Dependency Injection in C# and Python",
   "folder": "training-dependency-injection",
   "repoUrl": "https://github.com/databankimx/training-dependency-injection.git",
