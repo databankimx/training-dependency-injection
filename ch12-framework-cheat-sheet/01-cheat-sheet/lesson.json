@@ -1,0 +1,7 @@
+{
+  "title": "Cheat Sheet: Both Containers",
+  "runtime": "none",
+  "minutes": 10,
+  "objective": "Find the registration, lifetime, resolution, and validation operation in either container, and see what each container does not do.",
+  "prerequisites": ["Applying the Checklist"]
+}
