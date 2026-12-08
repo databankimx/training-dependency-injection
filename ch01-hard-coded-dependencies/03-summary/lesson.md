@@ -10,6 +10,20 @@ You have seen a service that builds its own parts, and a test that cannot step a
 * A test can pass for the wrong reason when it runs against the live system.
 * The fix is to hand the dependencies to the class from outside, which is the subject of the next chapter.
 
+## The picture so far
+
+The diagram shows the hard-coded version from this chapter. Each arrow labelled `new` is a decision the service makes for itself. The test and the entry point both call the service, and neither can reach the parts behind it. To change a part, you change the service.
+
+```mermaid
+flowchart TD
+    Test["Test or entry point"] -->|"calls PlaceOrder"| Service["HardCodedOrderService"]
+    Service -->|"new"| Card["CardPaymentGateway"]
+    Service -->|"new"| Stock["StockTableInventory"]
+    Service -->|"new"| Files["FileOrderRepository"]
+    Service -->|"new"| Notes["ConsoleNotifier"]
+    Service -->|"new"| Clock["SystemClock"]
+```
+
 ## Quizzes
 
 Three questions. Pick an answer, and read the explanation whichever way it goes.

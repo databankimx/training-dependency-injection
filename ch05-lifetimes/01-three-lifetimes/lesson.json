@@ -1,0 +1,8 @@
+{
+  "title": "Three Lifetimes",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 14,
+  "objective": "Tell transient, singleton and scoped objects apart by the numbers they print, and say how long each one lives.",
+  "prerequisites": ["Summary: The Composition Root"]
+}

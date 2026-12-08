@@ -1,0 +1,8 @@
+{
+  "title": "A Captive Dependency",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 14,
+  "objective": "Recognize a captive dependency, a long-lived object holding a short-lived one, from the numbers it prints, and fix it by passing the scope in.",
+  "prerequisites": ["Three Lifetimes"]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Summary: The Composition Root",
+  "runtime": "none",
+  "minutes": 6,
+  "objective": "Recall what the composition root is, where it is called from, and why it should not be called from the classes that use its parts.",
+  "prerequisites": ["Where the Root Belongs"]
+}

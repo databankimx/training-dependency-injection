@@ -11,6 +11,24 @@ You now know what a contract is, what a class needs to fit one, and why the serv
 * A gateway that records charges and a gateway that declines them both fit the same slot, and the service does not change.
 * The program that creates the service decides which class fills each contract. The service does not.
 
+## The picture so far
+
+The diagram shows the contracts. `OrderService` needs five things, and each one is named by a contract: an interface in C#, or a protocol in Python. The C# names are shown here, and the Python protocols drop the `I`. A class that fits a contract points to it with a dotted arrow. The recording gateway and the fixed clock fit their slots, so they can take the place the real parts usually fill.
+
+```mermaid
+flowchart LR
+    Service["OrderService"] -->|"needs"| IPay["IPaymentGateway"]
+    Service -->|"needs"| IClock["IClock"]
+    Service -->|"needs"| IInv["IInventory"]
+    Service -->|"needs"| IRepo["IOrderRepository"]
+    Service -->|"needs"| INote["INotifier"]
+    Card["CardPaymentGateway"] -.->|"fits"| IPay
+    Declining["DecliningGateway"] -.->|"fits"| IPay
+    Recording["RecordingGateway"] -.->|"fits"| IPay
+    SysClock["SystemClock"] -.->|"fits"| IClock
+    Fixed["FixedClock"] -.->|"fits"| IClock
+```
+
 ## Quizzes
 
 Three questions. Pick an answer, and read the explanation whichever way it goes.

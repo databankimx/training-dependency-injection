@@ -9,6 +9,21 @@ You now know how a class gets its parts without building them, and what that mak
 * A part can be swapped for another with the same abilities, and the service does not change.
 * The service still trusts whatever a part returns, so the choice of part affects every result.
 
+## The picture so far
+
+The arrows now run the other way. The entry point creates the five parts, and passes them to the service through its constructor. The service only receives them. The payment gateway in its slot can be the card gateway or the declining one, and the service does not change.
+
+```mermaid
+flowchart TD
+    Entry["Entry point"] -->|"new"| Pay["CardPaymentGateway or DecliningGateway"]
+    Entry -->|"new"| Stock["StockTableInventory"]
+    Entry -->|"new"| Files["FileOrderRepository"]
+    Entry -->|"new"| Notes["ConsoleNotifier"]
+    Entry -->|"new"| Clock["SystemClock"]
+    Entry -->|"all five through the constructor"| Service["OrderService"]
+    Service -->|"PlaceOrder"| Result["PlaceOrderResult"]
+```
+
 ## Quizzes
 
 Three questions. Pick an answer, and read the explanation whichever way it goes.

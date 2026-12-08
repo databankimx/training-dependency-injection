@@ -1,0 +1,8 @@
+{
+  "title": "One Place to Wire",
+  "runtime": "csharp-and-python",
+  "languages": ["csharp", "python"],
+  "minutes": 14,
+  "objective": "Move the wiring into one composition root, have the pages receive their service, and see that a change to a shared part now happens in one place.",
+  "prerequisites": ["Wiring Spread Out"]
+}
